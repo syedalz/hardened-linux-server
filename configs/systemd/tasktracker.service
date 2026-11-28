@@ -1,0 +1,16 @@
+[Unit]
+Description=Task Tracker API
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=1
+User=tasktracker
+Group=tasktracker
+WorkingDirectory=/opt/tasktracker
+ExecStart=/opt/tasktracker/.venv/bin/fastapi run app/main.py --host 127.0.0.1 --port 8000
+
+[Install]
+WantedBy=multi-user.target
